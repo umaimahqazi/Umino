@@ -366,6 +366,16 @@ footer{
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.9s ease,transform 0.9s ease;}
 .reveal.visible{opacity:1;transform:none;}
 
+/* cv */
+.cv-section{position:relative;z-index:1;padding:6rem 4rem;background:var(--off);}
+.cv-frame{
+  border:1px solid var(--border);border-radius:2px;
+  overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.08);
+}
+/* shown only where an inline pdf viewer is unavailable (mostly mobile) */
+.cv-fallback{display:none;}
+.cv-fallback img{width:100%;height:auto;display:block;}
+
 /* responsive */
 @media(max-width:1100px){
   .project-grid{column-count:2;}
@@ -384,6 +394,11 @@ footer{
   .scroll-hint{left:1.5rem;}
   body{cursor:auto;}
   .cursor{display:none;}
+  .cv-section{padding:4rem 1.5rem;}
+  /* most mobile browsers refuse to render a pdf in an iframe, so swap in
+     a rendered preview of page 1 that links through to the file */
+  .cv-frame{display:none;}
+  .cv-fallback{display:block;}
 }
 </style>
 </head>
@@ -640,15 +655,21 @@ footer{
 </section>
 
 <!-- CV SECTION -->
-<section style="position:relative;z-index:1;padding:6rem 4rem;background:var(--off);" id="cv">
+<section class="cv-section" id="cv">
   <div class="reveal" style="max-width:900px;margin:0 auto;">
     <div class="section-label">My CV</div>
     <h2 class="section-title" style="margin-bottom:2.5rem;">Qualifications &amp; <em>Experience</em></h2>
-    <div style="border:1px solid var(--border);border-radius:2px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.08);">
+    <div class="cv-frame">
       <iframe data-src="cv/Umaima_Saeed_Qazi___CV.pdf" width="100%" height="900px" loading="lazy" style="display:block;border:none;" title="Umaima Saeed Qazi CV">
         <p>Your browser does not support PDFs. <a href="cv/Umaima_Saeed_Qazi___CV.pdf" download>Download the CV here</a>.</p>
       </iframe>
     </div>
+    <a class="cv-fallback" href="cv/Umaima_Saeed_Qazi___CV.pdf" target="_blank" rel="noopener" aria-label="Open Umaima Saeed Qazi's CV as a PDF">
+      <picture>
+        <source srcset="cv/cv-preview.webp" type="image/webp">
+        <img src="cv/cv-preview.jpg" width="800" height="1175" loading="lazy" decoding="async" alt="Umaima Saeed Qazi — CV: 2D animator and motion designer, Hyper Island, with experience, education and skills."/>
+      </picture>
+    </a>
     <div style="margin-top:1.5rem;text-align:center;">
       <a href="cv/Umaima_Saeed_Qazi___CV.pdf" download class="btn btn-dark" style="display:inline-block;padding:0.8rem 2rem;background:var(--ink);color:var(--white);text-decoration:none;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;border-radius:1px;transition:all 0.2s;">Download CV as PDF</a>
     </div>
