@@ -273,15 +273,15 @@ section{position:relative;z-index:1;}
 /* about */
 .about{
   padding:7rem 4rem;
-  background:var(--ink);color:var(--white);
+  background:transparent;color:var(--ink);
   display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;
 }
-.about .section-label{color:rgba(255,255,255,0.35);}
-.about .section-title{color:var(--white);}
-.about .section-title em{color:var(--accent2);}
+.about .section-label{color:var(--muted);}
+.about .section-title{color:var(--ink);}
+.about .section-title em{color:var(--accent);}
 .about p{
   font-size:1rem;font-weight:300;
-  color:rgba(255,255,255,0.6);
+  color:var(--muted);
   line-height:1.85;margin-bottom:1rem;
 }
 .tools-row{
@@ -290,28 +290,28 @@ section{position:relative;z-index:1;}
 }
 .tool-chip{
   padding:0.4rem 1rem;
-  border:1px solid rgba(255,255,255,0.12);
+  border:1px solid rgba(28,27,25,0.15);
   border-radius:100px;
   font-size:0.72rem;letter-spacing:0.06em;
-  color:rgba(255,255,255,0.55);
+  color:var(--ink);
 }
 .about-right{position:relative;}
 .about-stat-stack{display:flex;flex-direction:column;gap:1.5rem;}
 .about-stat{
   padding:1.5rem;
-  border:1px solid rgba(255,255,255,0.07);
+  border:1px solid var(--border);
   border-radius:2px;
 }
 .about-stat-num{
   font-family:'Cormorant Garamond',serif;
   font-size:3rem;font-weight:300;
-  color:var(--accent2);line-height:1;
+  color:var(--accent);line-height:1;
   margin-bottom:0.25rem;
 }
 .about-stat-label{
   font-size:0.75rem;letter-spacing:0.1em;
   text-transform:uppercase;
-  color:rgba(255,255,255,0.35);
+  color:var(--muted);
 }
 
 /* contact */
@@ -367,7 +367,7 @@ footer{
 .reveal.visible{opacity:1;transform:none;}
 
 /* cv */
-.cv-section{position:relative;z-index:1;padding:6rem 4rem;background:var(--off);}
+.cv-section{position:relative;z-index:1;padding:6rem 4rem;background:transparent;}
 .cv-frame{
   border:1px solid var(--border);border-radius:2px;
   overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.08);
@@ -400,6 +400,52 @@ footer{
   .cv-frame{display:none;}
   .cv-fallback{display:block;}
 }
+
+/* soft moving gradient behind the page (sits under the brush-line canvas) */
+.bg-gradient{
+  position:fixed;inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.bg-gradient span{
+  position:absolute;
+  width:70vmax;height:70vmax;
+  border-radius:50%;
+  filter:blur(60px);
+  will-change:transform;
+}
+.bg-gradient .g1{
+  background:radial-gradient(circle,rgba(184,92,56,0.34) 0%,rgba(184,92,56,0) 65%);
+  top:-25vmax;left:-15vmax;
+  animation:drift1 26s ease-in-out infinite alternate;
+}
+.bg-gradient .g2{
+  background:radial-gradient(circle,rgba(212,168,83,0.42) 0%,rgba(212,168,83,0) 65%);
+  bottom:-30vmax;right:-20vmax;
+  animation:drift2 32s ease-in-out infinite alternate;
+}
+.bg-gradient .g3{
+  background:radial-gradient(circle,rgba(242,240,235,0.9) 0%,rgba(242,240,235,0) 65%);
+  top:20vh;left:30vw;
+  width:55vmax;height:55vmax;
+  animation:drift3 22s ease-in-out infinite alternate;
+}
+@keyframes drift1{
+  0%{transform:translate(0,0) scale(1);}
+  100%{transform:translate(35vw,25vh) scale(1.15);}
+}
+@keyframes drift2{
+  0%{transform:translate(0,0) scale(1.1);}
+  100%{transform:translate(-40vw,-30vh) scale(0.95);}
+}
+@keyframes drift3{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(-25vw,15vh);}
+}
+@media (prefers-reduced-motion:reduce){
+  .bg-gradient span{animation:none;}
+}
 </style>
 </head>
 <body>
@@ -421,6 +467,7 @@ footer{
   </svg>
 </div>
 <div class="cursor-ring" id="curRing"></div>
+<div class="bg-gradient" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
 <canvas id="bg"></canvas>
 
 <nav>
@@ -633,7 +680,7 @@ footer{
       <span class="tool-chip">Motion Graphics</span>
     </div>
     <div style="margin-top:2rem;">
-      <a href="cv/Umaima_Saeed_Qazi___CV.pdf" download class="btn btn-outline" style="display:inline-block;padding:0.8rem 2rem;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;border-radius:1px;transition:all 0.2s;">Download CV</a>
+      <a href="cv/Umaima_Saeed_Qazi___CV.pdf" download class="btn btn-outline" style="display:inline-block;padding:0.8rem 2rem;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:0.75rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;border-radius:1px;transition:all 0.2s;">Download CV</a>
     </div>
   </div>
   <div class="about-right reveal" style="transition-delay:0.2s">

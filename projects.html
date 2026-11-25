@@ -238,12 +238,59 @@ footer{
   body{cursor:auto;}
   .cursor,.cursor-ring{display:none;}
 }
+
+/* soft moving gradient behind the page (sits under the brush-line canvas) */
+.bg-gradient{
+  position:fixed;inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.bg-gradient span{
+  position:absolute;
+  width:70vmax;height:70vmax;
+  border-radius:50%;
+  filter:blur(60px);
+  will-change:transform;
+}
+.bg-gradient .g1{
+  background:radial-gradient(circle,rgba(184,92,56,0.34) 0%,rgba(184,92,56,0) 65%);
+  top:-25vmax;left:-15vmax;
+  animation:drift1 26s ease-in-out infinite alternate;
+}
+.bg-gradient .g2{
+  background:radial-gradient(circle,rgba(212,168,83,0.42) 0%,rgba(212,168,83,0) 65%);
+  bottom:-30vmax;right:-20vmax;
+  animation:drift2 32s ease-in-out infinite alternate;
+}
+.bg-gradient .g3{
+  background:radial-gradient(circle,rgba(242,240,235,0.9) 0%,rgba(242,240,235,0) 65%);
+  top:20vh;left:30vw;
+  width:55vmax;height:55vmax;
+  animation:drift3 22s ease-in-out infinite alternate;
+}
+@keyframes drift1{
+  0%{transform:translate(0,0) scale(1);}
+  100%{transform:translate(35vw,25vh) scale(1.15);}
+}
+@keyframes drift2{
+  0%{transform:translate(0,0) scale(1.1);}
+  100%{transform:translate(-40vw,-30vh) scale(0.95);}
+}
+@keyframes drift3{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(-25vw,15vh);}
+}
+@media (prefers-reduced-motion:reduce){
+  .bg-gradient span{animation:none;}
+}
 </style>
 </head>
 <body>
 
 <div class="cursor" id="cur"></div>
 <div class="cursor-ring" id="curRing"></div>
+<div class="bg-gradient" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
 <canvas id="bg"></canvas>
 
 <nav>
